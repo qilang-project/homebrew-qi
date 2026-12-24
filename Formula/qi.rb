@@ -32,8 +32,16 @@ class Qi < Formula
     # release 包布局：bin/qi + lib/qi/（libqi_runtime.a + 捆绑动态库）
     # 装到 Homebrew prefix 后 bin 与 lib 同级，qi 按 <prefix>/lib/qi 自动找运行时库
     bin.install "bin/qi"
+    bin.install "bin/qipkg" if File.exist?("bin/qipkg")
     bin.install_symlink "qi" => "奇"
     (lib/"qi").install Dir["lib/qi/*"]
+    if OS.mac?
+      # Homebrew 安装后会自动改写 lib/qi/*.dylib 的 LC_ID_DYLIB 并改为 ad-hoc 签名；
+      # 若 bin/qi 保留 Developer ID + Hardened Runtime，dyld 会因 Team ID 不一致拒载 dylib。
+      # 在 Homebrew 前缀内统一 ad-hoc 签名可避免 Team ID 冲突（.pkg 安装包仍保留完整公证签名）。
+      system "codesign", "--force", "--sign", "-", bin/"qi"
+      system "codesign", "--force", "--sign", "-", bin/"qipkg" if (bin/"qipkg").exist?
+    end
   end
 
   def caveats
