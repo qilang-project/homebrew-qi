@@ -11,20 +11,20 @@
 class Qi < Formula
   desc "奇语言 —— 100% 中文关键字的原生编译语言（LLVM 后端，AI 原语内置）"
   homepage "https://github.com/qilang-project/qi"
-  version "2026.12.28-1"
+  version "2026.12.28-2"
   license :cannot_represent # MITNC-1.0 (https://github.com/the-shop/mitnc)
 
   on_macos do
     on_arm do
-      url "https://github.com/qilang-project/qi/releases/download/2026.12.28-1/qi-2026.12.28-1-macos-arm64.tar.gz"
-      sha256 "322ab34b3d6eedfa44afcac348d42b96b6594d7d99b93a8c5c711ef1647016e8"
+      url "https://github.com/qilang-project/qi/releases/download/2026.12.28-2/qi-2026.12.28-2-macos-arm64.tar.gz"
+      sha256 "5c0bf4d701de724cd784f458c9154c7204142268824e0600c4331c2354530b39"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/qilang-project/qi/releases/download/2026.12.28-1/qi-2026.12.28-1-linux-x64.tar.gz"
-      sha256 "5b74308c224e0de5229ec2249efa6b691b0117d6fe09e2a441100e762a6cf4ee"
+      url "https://github.com/qilang-project/qi/releases/download/2026.12.28-2/qi-2026.12.28-2-linux-x64.tar.gz"
+      sha256 "c75be0204536494277641b75454c1bbede24a4201568a4f7551b2b649c408ca4"
     end
   end
 
